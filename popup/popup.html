@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadertoy exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>Shadertoy exporter</h1>
+    <p id="page-state" class="page-state">Checking the active page…</p>
+
+    <fieldset>
+      <legend>Archive contents</legend>
+      <label class="check-row">
+        <input id="include-comments" type="checkbox" checked>
+        Comments JSON
+      </label>
+      <label class="check-row">
+        <input id="include-page" type="checkbox">
+        Visible page screenshot from top
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Shader renders</legend>
+      <label for="times">Times in seconds</label>
+      <input id="times" type="text" value="0, 1, 5" spellcheck="false">
+
+      <label for="resolution">Resolution</label>
+      <select id="resolution">
+        <option value="854x480" selected>854 × 480 (480p, 16:9)</option>
+        <option value="1280x720">1280 × 720 (720p)</option>
+        <option value="1920x1080">1920 × 1080 (1080p)</option>
+        <option value="current">Current canvas resolution</option>
+        <option value="custom">Custom</option>
+      </select>
+
+      <div id="custom-resolution" class="custom-resolution" hidden>
+        <label>
+          Width
+          <input id="custom-width" type="number" min="16" max="8192" value="854">
+        </label>
+        <span>×</span>
+        <label>
+          Height
+          <input id="custom-height" type="number" min="16" max="8192" value="480">
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button id="export-jump" type="button" disabled>Export — jump</button>
+      <button id="export-simulate" type="button" class="primary" disabled>Export — simulate 60 FPS</button>
+      <button id="cancel" type="button" class="danger" hidden>Cancel export</button>
+    </div>
+
+    <p id="status" class="status" aria-live="polite"></p>
+    <p class="hint">Simulation renders every frame through the last requested time and can be slow for heavy shaders.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
